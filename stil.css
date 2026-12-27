@@ -151,3 +151,23 @@ button:focus-visible{outline:6px solid #2F7FE0;outline-offset:3px}
 .minnesk.stor{bottom:auto;top:300px}
 .minib{position:relative;display:block;width:100%;height:100%}.minib u{position:absolute;left:-4px;bottom:-4px;width:52px;height:35px;border-radius:7px;overflow:hidden;box-shadow:0 0 0 4px #FFF6E8}
 .landkort:not(:has(i)){padding-left:22px}
+
+/* Rymdjakten */
+.vanrad{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:940;display:flex;gap:4px;padding:6px 12px;border-radius:48px;background:rgba(40,36,86,.72)}
+.vanrad button{width:72px;height:80px;padding:4px;background:none;border-radius:26px;position:relative}.vanrad button svg{pointer-events:none}
+.vanrad button i{display:block;width:54px;height:54px;margin:auto;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font:600 28px/54px "Sour Gummy",sans-serif;text-align:center}
+.vanrad button.nu{background:rgba(255,255,255,.24)}.vanrad button.nu i{background:#FFC526;color:#3D3553}
+.vanrad button.plopp{animation:hopp .7s cubic-bezier(.3,1.7,.5,1)}
+.bub.angra{left:128px;top:22px}.bub.novab{right:24px;top:22px;background:#3E3A86;padding:0}.bub.vemb{right:128px;top:22px;padding:4px}
+.bub.puls{animation:puls 1s ease-in-out infinite;background:#FFD23F}@keyframes puls{50%{transform:scale(1.16)}}
+.vridk{position:absolute;z-index:940;top:392px;width:150px;height:150px;padding:26px;border-radius:50%;background:#F25C54;box-shadow:0 8px 0 rgba(0,0,0,.22);transition:transform .16s cubic-bezier(.3,1.7,.5,1)}.vridk:active{transform:scale(.88)}.vridk.vanster{left:44px}.vridk.hoger{right:44px}
+.end.skp{background:#fff;padding:7px}
+.bub.skeppb{width:124px;height:124px;background:#fff;padding:5px;overflow:visible}
+.bankalas .novab,.bankalas .vemb,.bankalas .angra,.bankalas .vridk{display:none}.bankalas .endbar{top:50%;right:auto;left:50%;transform:translate(-50%,-150px);gap:330px}.bankalas .end{width:150px;height:150px}
+.bub.rullgo{right:24px;top:14px;width:auto;height:92px;padding:6px 16px 6px 10px;border-radius:46px;background:#22A85A;display:flex;align-items:center;gap:4px}.bub.rullgo>svg{width:80px!important;height:80px!important}.bub.rullgo span{display:block;width:54px;height:54px}
+.tyngd{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:940;display:flex;gap:14px;padding:8px 16px;border-radius:52px;background:#3E3A86}.tyngd button{width:88px;height:84px;padding:8px;background:none;border-radius:30px;opacity:.75}.tyngd button.pa{background:rgba(255,255,255,.28);opacity:1}.tyngd svg{pointer-events:none}
+.rodknapp{position:absolute;right:60px;bottom:2px;width:130px;height:112px;background:none;z-index:940}.rodknapp:active{transform:translateY(5px) scale(1.04,.94)}
+.rymdb{position:absolute;left:145px;top:460px;z-index:6;width:190px;height:190px;padding:0;border-radius:50%;background:#28285F;box-shadow:0 12px 0 #1B1B47;animation:bob 1.8s ease-in-out .9s infinite}.rymdb svg{pointer-events:none}.rymdb:active{transform:translateY(8px)}
+.bub.sol.jaktb{right:auto;left:24px;background:#fff;padding:6px}.bub.sol.jaktb:after{left:0;transform:none}.bub.puls2{animation:puls 1.1s ease-in-out infinite}
+.landval{position:absolute;inset:0;z-index:945;display:flex;justify-content:center;align-items:center;gap:90px;background:rgba(31,29,76,.45)}.landval button{width:320px;padding:0;background:none;animation:pop .5s cubic-bezier(.3,1.7,.5,1) both}.landval button+button{animation-delay:.12s}.landval button:active{transform:scale(.94)}.landval svg{pointer-events:none;width:300px;height:300px}.landval b{display:block;margin-top:14px;color:#fff;font-size:36px;font-weight:600;white-space:nowrap}.landval i{display:flex;justify-content:center;gap:8px;margin-top:10px}.landval u{width:18px;height:18px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.rymdb,.bub.puls,.bub.puls2{animation:none}}

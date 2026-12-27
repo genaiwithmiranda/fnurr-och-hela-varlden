@@ -22,7 +22,9 @@ G.game('rymd',{music:'natt',start(ctx){
   KN.forEach(id=>{const p=PL.find(q=>q.id===id),b=document.createElement('button');b.className=S.sten[id]?'har':'';b.setAttribute('aria-label',p.p.n);b.innerHTML=id==='saturnus'?svg(200,200,G.SATURNUS()):svg(200,200,p.p.svg);b.style.transform=`scale(${{sol:1.16,merkurius:.62,venus:.8,jorden:.82,manen:.5,mars:.72,jupiter:1.12,saturnus:1.2,uranus:.94,neptunus:.94}[id]})`;b.onclick=()=>{snd.tap();rort=true;if(landar||pa)return;r.mal={p,landa:false};ctx.saga(p.p.n+'!');};rad.appendChild(b);p.kn=b;});
   ctx.root.appendChild(G.bubble(G.ICON.jord,'Hem till jorden',()=>{if(!landar){r.mal={p:jord,landa:true};}},'tl'));
 
-  const solB=G.bubble(G.SOLIKON,'Bygg solsystemet',()=>{if(!landar)G.open('solbygge',{mjuk:true});},'sol');solB.dataset.t='Bygg';ctx.root.appendChild(solB);let landT=0;
+  const solB=G.bubble(G.SOLIKON,'Bygg solsystemet',()=>{if(!landar)G.open('solbygge',{mjuk:true});},'sol');solB.dataset.t='Bygg';ctx.root.appendChild(solB);
+  /* Rymdjakten: den stora knappen till banorna */
+  const vanB=G.bubble('','Hitta Novas vänner',()=>{if(!landar)G.open('jakt');},'sol jaktb');vanB.innerHTML=G.SKEPPIK();vanB.dataset.t='Hitta vännerna';ctx.root.appendChild(vanB);let landT=0;
   ctx.onDown(p=>{if(landar||pa)return;rort=true;finger={x:p.x,y:p.y};});ctx.onMove((p,q)=>{if(q&&!landar)finger={x:p.x,y:p.y};});
   ctx.onUp((p,q)=>{finger=null;if(landar||pa||!q||q.moved>24)return;const w=varld(p.x,p.y);let b=null;if(Math.hypot(nv.x-w.x,nv.y-w.y)*cam.z<76){hejNova();return;}for(const k of PL)if(Math.hypot(k.x-w.x,k.y-w.y)<Math.max(k.r,46/cam.z)+18)b=k;
     if(b){r.mal={p:b,landa:true};b.vs+=3;snd.pop(4);return;}if(Math.hypot(iss.x-w.x,iss.y-w.y)<130){iss.snurr=1;snd.boing();if(!talar)ctx.saga('Hej från rymdstationen! Här svävar vi hela dagen.',{ton:1.25});return;}ctx.burst('ring',p.x,p.y,1);snd.bubble();});
@@ -34,11 +36,15 @@ G.game('rymd',{music:'natt',start(ctx){
 
   async function landa(k){if(landar)return;if(k.id==='sol'){r.mal=null;return;}landar=k;finger=null;ctx.hint(null);snd.whoosh();const x0=cam.x,y0=cam.y,z0=cam.z,rx=r.x,ry=r.y,z1=k===jord?1.59:Math.min(4.4,430/k.r);
     await ctx.tween(1100,q=>{cam.x=lerp(x0,k.x,q);cam.y=lerp(y0,k.y,q);cam.z=lerp(z0,z1,q);r.x=lerp(rx,k.x,q);r.y=lerp(ry,k.y-(k===jord?0:k.r*.3),q);r.s=1-q*.8;},'mjuk');
-    if(k===jord)G.open('glob',{fran:'rymd',mjuk:true,lo:17,la:20});else if(k.id==='saturnus')G.open('tur',{tur:'saturnus'});else G.open('planet',{id:k.id});}
+    if(k===jord)G.open('glob',{fran:'rymd',mjuk:true,lo:17,la:20});else valjSpel(k);}
+  /* framme på planeten: leta vänner eller leka på ytan */
+  function valjSpel(k){const n=G.antalVanner(k.id),i=n%8,bo=document.createElement('div');bo.className='landval';const yta=k.id==='saturnus'?G.SATURNUS():k.p.svg;
+    bo.innerHTML=`<button aria-label="Hitta vännerna">${svg(240,240,C(120,120,118,'#fff')+C(120,120,106,'#28285F')+`<g transform="translate(40 38) scale(1.34)">${C(60,62,58,'rgba(255,255,255,.16)')}${G.knyttbild(k.id,i,'pratar')}</g>`+P('M66 66 Q82 46 104 44','none','stroke="#fff" stroke-width="9" stroke-linecap="round"'))}<b>Hitta vännerna</b><i>${G.KNYTT[k.id].map((q,j)=>`<u style="background:${S.vanner&&S.vanner[k.id+j]?q.c:'rgba(255,255,255,.3)'}"></u>`).join('')}</i></button><button aria-label="Landa">${svg(240,240,C(120,120,118,'#fff')+C(120,120,106,'#3E3A86')+`<g transform="translate(20 72) scale(1)">${yta}</g><g transform="translate(62 14) scale(1.16)">${G.RAKETF}</g>`)}<b>${k.id==='saturnus'?'Åk på ringarna':'Landa och lek'}</b></button>`;
+    ctx.root.appendChild(bo);snd.twinkle();const [a,c]=bo.children;a.onclick=()=>{snd.yay();G.open('bana',{v:k.id});};c.onclick=()=>{snd.tap();if(k.id==='saturnus')G.open('tur',{tur:'saturnus'});else G.open('planet',{id:k.id});};ctx.touched=false;ctx.hint(()=>({x:385,y:400}));ctx.saga(`${k.p.n}! Vill du hitta vännerna, eller ${k.id==='saturnus'?'åka på ringarna':'landa och leka'}?`,{ton:1.4});}
 
   const alla=G.STENAR.every(k=>S.sten[k]);
   if(alla&&!S.kapten){S.kapten=1;G.save();ctx.later(900,()=>{for(let i=0;i<5;i++)ctx.later(i*300,()=>ctx.burst('konfetti',rnd(200,1000),rnd(200,400),30));snd.yay();ctx.saga('Du har en sten från varje planet. Nu är du rymdkapten!');});}
-  else (async()=>{await ctx.wait(franJord?1500:600);if(ctx.rymd.tyst)return;if(!S.rymdsett){S.rymdsett=1;G.save();talar++;await ctx.saga('Välkommen till rymden! Håll fingret där du vill flyga.');talar--;if(!landar)await nova('Hej! Jag heter Nova. Följ mig till planeterna!');}else if(!(S.sol&&S.sol.n)&&!landar){await nova('Vill du bygga solsystemet? Tryck på solen där nere!');solB.classList.remove('hopp');void solB.offsetWidth;solB.classList.add('hopp');}})();
+  else (async()=>{await ctx.wait(franJord?1500:600);if(ctx.rymd.tyst)return;if(!S.rymdsett){S.rymdsett=1;G.save();talar++;await ctx.saga('Välkommen till rymden! Håll fingret där du vill flyga.');talar--;if(!landar)await nova('Hej! Jag heter Nova. Mina vänner har tappat bort sig. Hjälp mig att hitta dem!');vanB.classList.add('puls2');}else if(!G.antalVanner()&&!landar){await nova('Hjälp mig att hitta mina vänner! Tryck på fönstret!');vanB.classList.add('puls2');}else if(!(S.sol&&S.sol.n)&&!landar){await nova('Vill du bygga solsystemet? Tryck på solen där nere!');solB.classList.remove('hopp');void solB.offsetWidth;solB.classList.add('hopp');}})();
   const nasta=()=>PL.find(p=>p.id===G.STENAR.find(k=>!S.sten[k]))||PL.find(p=>p.id==='mars');
   ctx.hint(()=>{if(landar||pa||r.mal)return null;const n=nasta(),p=skarm(n.x,n.y);if(p.x>60&&p.x<1130&&p.y>150&&p.y<780)return p;const a=Math.atan2(n.y-r.y,n.x-r.x);return{hold:{x:597+Math.cos(a)*300,y:425+Math.sin(a)*230}};});
 

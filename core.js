@@ -22,7 +22,7 @@ function fluff(cx,cy,rx,ry,n,k){let d='',px,py;for(let i=0;i<=n;i++){const a=-Ma
 const COL={ink:INK,soft:'#6B6385',sky:'#BDE6FF',skyd:'#8FD0F7',grass:'#9BE3A8',grassd:'#8ED99C',leaf:'#3FBF6F',leafd:'#22A85A',hill:'#CDEFD6',sun:'#FFD23F',gold:'#F5A623',coral:'#FF8A6B',red:'#F25C54',redd:'#D9433A',pink:'#FF8FC7',lilac:'#B79CFF',lilacd:'#9C7FF0',blue:'#2F7FE0',blul:'#6EC3FF',mint:'#8EE3C8',paper:'#FFFFFF',cream:'#FFF6EE',sand:'#FFE7C2',road:'#CFC8E8',floor:'#EDE7FA',wood:'#D9A871',woodd:'#B98A50',brown:'#8A5A3C',grey:'#9AA0B5'};
 
 /* ---- sparat läge: bara på enheten, inga personuppgifter ---- */
-const KEY='fnurr.varlden.v1',ny=()=>({n:{},seen:{},snd:true,mus:true,hem:null,land:{},sten:{},ord:{},post:0,plats:null});
+const KEY='fnurr.varlden.v1',ny=()=>({n:{},seen:{},snd:true,mus:true,hem:null,land:{},sten:{},ord:{},post:0,plats:null,vanner:{},rullare:'fnurr'});
 let S=ny();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
