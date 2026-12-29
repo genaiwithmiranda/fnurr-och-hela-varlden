@@ -41,7 +41,7 @@ G.bas=ctx=>{
   ctx.loop((dt,t)=>{if(!B.varld)return;{const z=B.zoom||1;B.varld.style.transform=z===1?`translate(${(-B.cx).toFixed(1)}px,${(-B.cy).toFixed(1)}px)`:`translate(${(-B.cx*z).toFixed(2)}px,${(-B.cy*z).toFixed(2)}px) scale(${z.toFixed(4)})`;B.varld.style.transformOrigin='0 0';}
     for(const o of EL)o.d.style.transform=`translate(${(o.x-o.w*o.ox).toFixed(1)}px,${(o.y-o.h*o.oy).toFixed(1)}px) rotate(${o.rot.toFixed(2)}deg) scale(${(o.s*o.sx).toFixed(3)},${(o.s*o.sy).toFixed(3)})`;
     for(const g of B.FIG){if(g.lift>0||g.vl){g.vl-=2100*dt;g.lift+=g.vl*dt;if(g.lift<=0){g.sqv+=Math.min(9,-g.vl*.008);g.lift=0;g.vl=0;}}
-      g.sqv+=(-g.sq*240-g.sqv*11)*dt;g.sq=clamp(g.sq+g.sqv*dt,-.35,.35);const an=Math.sin(t*2.3+g.W)*.013;g.d.style.transform=`translate(${(g.x-g.W/2).toFixed(1)}px,${(g.y-g.lift-g.H+6).toFixed(1)}px) rotate(${g.rot.toFixed(1)}deg) scale(${(g.s*g.flip*(1+g.sq)).toFixed(3)},${(g.s*(1-g.sq+an)).toFixed(3)})`;}
+      g.sqv+=(-g.sq*240-g.sqv*11)*dt;g.sq=clamp(g.sq+g.sqv*dt,-.35,.35);const an=Math.sin(t*2.3+g.W)*.013;g.d.style.transform=`translate(${(g.x-g.W/2).toFixed(1)}px,${(g.y-g.lift-g.H+6).toFixed(1)}px) rotate(${g.rot.toFixed(1)}deg) scale(${(g.s*(g.bx||1)*g.flip*(1+g.sq)).toFixed(3)},${(g.s*(g.by||1)*(1-g.sq+an)).toFixed(3)})`;}
     if(B.uppg&&!B.film&&!talar&&upN<4&&ctx.t-Math.max(akt,upT)>12){upN++;upT=ctx.t;sag(B.uppg);}});
 
   /* fingrarna: varje grepp är (p)=>null eller {dra,upp} */

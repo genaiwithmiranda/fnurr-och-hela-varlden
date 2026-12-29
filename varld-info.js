@@ -63,7 +63,7 @@ G.MARKEN=[
  ['ES',-4,40,'tjur','I Spanien pratar man spanska. Det gör man i många länder i Amerika också.'],
  ['IS',-18.5,65,'geysir','På Island kan varmt vatten spruta rakt upp ur marken. Det kallas gejser.'],
  ['GB',-1.8,53,'bigben','I London finns den stora klockan Big Ben.'],
- ['NO',8.5,61,'viking','För tusen år sedan byggde vikingarna långa skepp i Norge.'],
+ ['NO',8.5,61,'stavkyrka','I Norge finns kyrkor av trä som är nästan niohundra år gamla.'],
  ['TR',35,39,'ballong','I Turkiet kan man åka luftballong över berg som ser ut som svampar.'],
  ['GR',22,39.4,'tempel','För mer än två tusen år sedan byggde grekerna stora tempel.'],
  ['DE',10.4,51,'kringla','I Tyskland bakar man stora salta kringlor.'],

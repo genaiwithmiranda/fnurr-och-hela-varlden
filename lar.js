@@ -5,7 +5,7 @@
 (function(){
 const {R,C,E,P,L,svg}=G,INK=G.COL.ink;
 const LAR={};let klart=false;
-const las=()=>{if(klart)return;klart=true;for(const rad of G.LARTEXT.trim().split('\n')){const a=rad.split('|'),id=a[0],D=G.LANDDATA[id];if(!D)continue;D.spel.forEach((sp,i)=>{const r=a[i+1];if(!r)return;const m=r.match(/^([^{@]+)(?:\{([^=}]+)=([^}]+)\})?(?:@(\S+))?$/);if(!m)return;const k=id+'.'+sp.i+(sp.v?':'+sp.v:'');LAR[k]={k,id,i:sp.i,v:sp.v||'',t:m[1].trim(),ord:m[2]||'',sv:m[3]||'',b:m[4]||''};});}};
+const las=()=>{if(klart)return;klart=true;for(const rad of G.LARTEXT.trim().split('\n')){const a=rad.split('|'),id=a[0],D=G.LANDDATA[id];if(!D)continue;a.slice(1).forEach(x=>{const e=x.indexOf('='),[spi,spv]=x.slice(0,e).split(':'),m=x.slice(e+1).match(/^([^{@]+)(?:\{([^=}]+)=([^}]+)\})?(?:@(\S+))?$/);if(!m)return;const k=id+'.'+x.slice(0,e);LAR[k]={k,id,i:spi,v:spv||'',t:m[1].trim(),ord:m[2]||'',sv:m[3]||'',b:m[4]||''};});}};
 G.lardom=k=>{las();return LAR[k]||null;};
 G.lardomar=()=>{las();return LAR;};
 G.larbild=d=>{const b=d.b,D=G.LANDDATA[d.id];if(b){if(b.startsWith('d:'))return`<g transform="translate(9 0) scale(.5)">${G.djurbild(b.slice(2),{h:'glad'})}</g>`;if(b==='s:träd'){const v=G.VAXT[d.id==='BH'?'baobab':'gran']||Object.values(G.VAXT)[0],z=Math.min(94/v[0],94/v[1]);return`<g transform="translate(${50-v[0]*z/2} ${98-v[1]*z}) scale(${z})">${v[2]}</g>`;}if(b.startsWith('s:')){const q=G.SAKER[b.slice(2)];if(q){const s=92/Math.max(q.w,q.h);return`<g transform="translate(${50-q.w*s/2} ${50-q.h*s/2}) scale(${s})">${q.r({})}</g>`;}}if(G.MAT[b])return G.MAT[b];}const sp=G.SPEL[d.i];return sp?sp.ikon(d.v,D):G.ICON.jord;};

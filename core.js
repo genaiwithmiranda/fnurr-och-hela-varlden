@@ -212,7 +212,7 @@ function bubble(icon,label,fn,cls){const b=document.createElement('button');b.cl
 
 /* övergång: en rund öppning som sluter sig och öppnas igen */
 const iris=$('iris');
-function open(id,opt){if(busy)return;const g=GAMES[id];if(!g){console.error('Ingen scen: '+id);return;}busy=true;const from=opt&&opt.at||{x:W/2,y:H/2};
+function open(id,opt){if(busy)return;if(id==='land'&&((opt&&(opt.land||opt.id))||S.landnu)==='IT')id='italien';const g=GAMES[id];if(!g){console.error('Ingen scen: '+id);return;}busy=true;const from=opt&&opt.at||{x:W/2,y:H/2};
   const swap=()=>{tystna();if(cur){cur._kill();cur=null;}parts=[];hand.style.opacity=0;const ctx=mkCtx(id,opt);cur=ctx;stage.insertBefore(ctx.root,fxc);lastTouch=clock;S.seen[id]=1;music(g.music===undefined?'lek':g.music);g.start(ctx);
     if(g.back)ctx.root.appendChild(bubble(g.back==='stad'?ICON.home:ICON.back,'Tillbaka',()=>{if(!(ctx.tillbaka&&ctx.tillbaka()))open(g.back);},'tl'));};
   iris.style.setProperty('--x',from.x+'px');iris.style.setProperty('--y',from.y+'px');
